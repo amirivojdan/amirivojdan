@@ -1,0 +1,338 @@
+# Ahmad Amirivojdan
+
+> Ph.D. candidate in Biosystems Engineering at the University of Tennessee, Knoxville, working in the UT Smart Agriculture Lab. Applied ML researcher with 5+ years of experience building large-scale datasets, benchmarks and end-to-end ML systems across computer vision, audio and NLP, with a focus on poultry welfare monitoring and open Persian language technology. Previously led the software team of Team Parand, winners of the RoboCup Humanoid Teen-Size League in 2015.
+
+Website: https://amirivojdan.io/
+Updated: 2026-09-26
+
+- [Home page](https://amirivojdan.io/): short bio
+- [Résumé (PDF)](https://amirivojdan.io/assets/files/amirivojdan_resume.pdf): experience, skills, education and awards
+- [GitHub](https://github.com/amirivojdan)
+- [Google Scholar](https://scholar.google.com/citations?user=TkTprOsAAAAJ&hl=en)
+- [LinkedIn](https://www.linkedin.com/in/amirivojdan/)
+
+# Projects
+
+## ChickenVerse
+
+URL: https://amirivojdan.io/projects/chickenverse/
+Type: Dataset · Computer vision · 2026
+Links: [Download dataset](https://zenodo.org/records/20672799) · [Read preprint](https://doi.org/10.2139/ssrn.7232911) · [GitHub](https://github.com/amirivojdan/ChickenVerse)
+
+An open, large-scale multi-task dataset for chicken detection, instance segmentation, and behavior recognition.
+
+Key numbers:
+- 6,539 annotated images
+- 153,764 bird instances, box + mask
+- 15,250 single-bird video clips
+- 15 behavior classes
+- 5 poultry facilities
+
+- Role: Lead author; data collection, annotation pipeline, benchmarks
+- Where: UT Smart Agriculture Lab
+- License: CC BY-NC-SA 4.0
+- Format: COCO (images), MP4 (clips)
+- Built with: PyTorch, Ultralytics, Hugging Face Transformers, RT-DETRv2, V-JEPA 2, SAM 2, CVAT, Norfair
+
+**ChickenVerse** is an openly released dataset for computer vision in broiler welfare monitoring. It combines imagery and video from five poultry facilities into two complementary sub-datasets, **ChickenDet** and **ChickenAct**, each shipped with recommended train/validation/test splits and evaluation protocols.
+
+Most poultry vision datasets come from a single farm, so models trained on them rarely survive a new barn. ChickenVerse is split by facility on purpose, so the reported test scores measure how well a model transfers to a house it has never seen.
+
+### ChickenDet: detection and segmentation
+
+ChickenDet is a COCO-format dataset in which every bird carries a mutually consistent bounding box and pixel-level mask. Frames were sampled from overhead recordings at five-minute intervals to maximize visual diversity, and masks were labeled in CVAT with SAM 2 assistance.
+
+The training set spans multiple farms and camera geometries, validation comes from the JARTU research pens, and the test set is a fully held-out commercial broiler house (F4).
+
+| Split | Images | Instances | Mean per image |
+|---|---|---|---|
+| Train | 5,222 | 116,329 | 22.3 |
+| Validation | 1,067 | 24,815 | 23.3 |
+| Test | 250 | 12,620 | 50.5 |
+| Total | 6,539 | 153,764 | 23.5 |
+
+### ChickenAct: behavior recognition
+
+ChickenAct is a video classification dataset of short single-bird clips covering 15 welfare-relevant behaviors, such as eating, drinking, walking, resting, preening and dust bathing. Clips were produced automatically by a detect-track-crop pipeline (a ChickenDet-finetuned RT-DETRv2 detector plus a Norfair tracker) and then labeled by hand in a lightweight annotation interface.
+
+| Split | Clips | Classes |
+|---|---|---|
+| Train | 11,278 | 15 |
+| Validation | 1,829 | 15 |
+| Test | 2,143 | 15 |
+| Total | 15,250 | 15 |
+
+### Benchmarks
+
+Both sub-datasets come with baselines. For behavior recognition, nine video models were compared on the held-out test split. V-JEPA 2 performed best, with 0.898 accuracy and 0.887 macro-F1.
+
+![Bar chart of test accuracy and macro-F1 for nine video models, led by V-JEPA 2 at 0.898 accuracy and 0.887 macro-F1.](https://amirivojdan.io/assets/img/projects/chickenverse-act-models.webp)
+
+![Scatter plots of detection mAP50-95 against model size and inference time for YOLO variants and RT-DETR-L.](https://amirivojdan.io/assets/img/projects/chickenverse-det-bench.webp)
+
+![Scatter plots of instance segmentation accuracy against model size and inference speed.](https://amirivojdan.io/assets/img/projects/chickenverse-seg-bench.webp)
+
+### License
+
+The dataset is released under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). You can share and adapt it for non-commercial purposes with credit, as long as derivatives use the same license.
+
+---
+
+## Neyshekar
+
+URL: https://amirivojdan.io/projects/neyshekar/
+Type: Dataset · Speech · 2025 – present
+Links: [Download v6.0](https://doi.org/10.5281/zenodo.18073632) · [Read paper](https://arxiv.org/abs/2609.14542) · [Record your voice](https://ney.shekar.io) · [GitHub](https://github.com/amirivojdan/neyshekar)
+
+A large-scale, open Persian read-speech corpus for speech recognition and text-to-speech, crowdsourced from native speakers.
+
+Key numbers:
+- 62,279 recordings
+- 99 h of speech
+- 190 speakers
+- 701,621 tokens
+- 29,535 word vocabulary
+
+- Role: Creator and maintainer
+- Latest release: v6.0, September 2026
+- License: CC0 1.0 (public domain)
+- Collected via: [ney.shekar.io](https://ney.shekar.io)
+- Built with: Python, Hugging Face, Shekar, JavaScript, Zenodo
+
+**Neyshekar** is an open, community-driven Persian speech dataset. Volunteers, all native Persian speakers, record sentences through a web-based crowdsourcing platform at [ney.shekar.io](https://ney.shekar.io). The goal is a freely usable corpus for automatic speech recognition, text-to-speech, speech representation learning and other Persian speech applications.
+
+The dataset is released incrementally. Each release is a stable snapshot, so results stay reproducible and benchmarks stay comparable over time.
+
+### Release v6.0
+
+v6.0 is the first release with predefined splits. Splits are assigned per speaker, so no recorder appears in more than one set and the evaluation splits are speaker-disjoint from training. About a quarter of the samples (15,222, or 24.4%) are informal speech, identified with Shekar's rule-based informal-language classifier.
+
+| Split | Samples | Share | Hours | Speakers |
+|---|---|---|---|---|
+| Train | 58,244 | 93.5% | 91.99 | 134 |
+| Validation | 1,886 | 3.0% | 3.14 | 26 |
+| Test | 2,149 | 3.5% | 3.88 | 30 |
+
+### Growth
+
+The corpus has grown roughly sixfold since the first release in December 2025.
+
+| Release | Date | Samples | Hours | Vocabulary |
+|---|---|---|---|---|
+| v6.0 | 2026-09-01 | 62,279 | 99.02 | 29,535 |
+| v5.0 | 2026-07-16 | 50,026 | 79.22 | 27,250 |
+| v4.1 | 2026-06-15 | 40,008 | 63.03 | 26,758 |
+| v3 | 2026-03-23 | 30,019 | 45.71 | 23,972 |
+| v2 | 2026-01-15 | 20,020 | 29.08 | 20,853 |
+| v1 | 2025-12-29 | 10,044 | 14.42 | 15,224 |
+
+Average clip length is about 5.7 seconds. The v4 snapshot from May 2026 had misaligned audio–transcript pairs and was replaced by v4.1.
+
+### Terms of use
+
+Neyshekar is released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) and can be used for any purpose. Any attempt to identify the speakers is strictly prohibited.
+
+### Citation
+
+```
+@article{amirivojdan2026neyshekar,
+  title   = {Neyshekar: An Open Persian Read-Speech Corpus for Automatic Speech Recognition},
+  author  = {Amirivojdan, Ahmad and Nadiri, Farzad and Alizadeh, Abolfazl and Yaraghi, Shaghayegh},
+  journal = {arXiv preprint arXiv:2609.14542},
+  year    = {2026},
+  doi     = {10.48550/arXiv.2609.14542}
+}
+```
+
+---
+
+## Shekar
+
+URL: https://amirivojdan.io/projects/shekar/
+Type: Open-source library · NLP · 2024 – present
+Links: [Documentation](https://lib.shekar.ai) · [PyPI](https://pypi.org/project/shekar/) · [JOSS paper](https://doi.org/10.21105/joss.09128) · [GitHub](https://github.com/amirivojdan/shekar)
+
+A fast, modular Python toolkit for Persian natural language processing, from normalization to embeddings and NER.
+
+Key numbers:
+- 35K+ PyPI downloads
+- 95%+ test coverage
+- 15+ NLP components
+- JOSS peer-reviewed, 2025
+
+- Role: Creator and maintainer
+- License: MIT
+- Install: `pip install shekar`
+- Runtime: ONNX, CPU or CUDA
+- Built with: Python, ONNX Runtime, FastText, ALBERT, Hugging Face, GitHub Actions
+
+**Shekar** is an open-source Python library for Persian natural language processing. The name comes from Mohammad Ali Jamalzadeh's satirical story *Persian is Sugar* (فارسی شکر است), and like the story, the library puts clear, accessible language first.
+
+It gives researchers and engineers fast, composable building blocks that run on a CPU with small models and minimal dependencies, and scale up with batch inference and CUDA when needed.
+
+### What it does
+
+- **Normalization**: Follows the Academy of Persian Language and Literature guidelines
+- **Tokenization**: Word and sentence tokenizers
+- **Stemming & lemmatization**: Including compound and prefixed verbs
+- **POS tagging**: Part-of-speech tags for Persian text
+- **Named entities**: People, places, organizations and more
+- **Dependency parsing**: Syntactic structure of sentences
+- **Embeddings**: FastText word vectors and 768-d ALBERT contextual embeddings
+- **Classification**: Sentiment, toxicity and informal-language detection
+- **Transliteration**: Between Persian and Latin script, both directions
+- **Spell checking**: Find and correct misspellings
+- **Keywords & augmentation**: Keyword extraction and text augmentation
+- **Web interface**: Explore every tool with `shekar serve`
+
+### Composable pipelines
+
+Preprocessing is built from small, independent operators (filters, normalizers, maskers) that can be used alone or chained with the `|` operator. The default `Normalizer` is itself just such a pipeline, and any model can be appended to one.
+
+```
+from shekar import Normalizer, NER
+from shekar.preprocessing import EmojiRemover, PunctuationRemover
+
+clean = EmojiRemover() | PunctuationRemover()
+print(clean("ز ایران دلش یاد کرد و بسوخت! 🌍🇮🇷"))
+# ز ایران دلش یاد کرد و بسوخت
+
+pipeline = Normalizer() | NER(batch_size=32)
+entities = list(pipeline(["علی در تهران زندگی می‌کند."]))
+```
+
+### Built for production
+
+- Models run on ONNX Runtime, on CPU by default on Windows, Linux and macOS (including Apple Silicon), with optional CUDA acceleration.
+- Batch-capable models (NER, POS tagging, embeddings, classifiers, parsing and transliteration) accept a list of texts and keep the single-text API unchanged.
+- Hundreds of test cases with more than 95% code coverage, run in CI on every change.
+
+### Citation
+
+```
+@article{Amirivojdan_Shekar,
+  author  = {Amirivojdan, Ahmad},
+  title   = {{Shekar: A Python Toolkit for Persian Natural Language Processing}},
+  journal = {Journal of Open Source Software},
+  volume  = {10},
+  number  = {114},
+  pages   = {9128},
+  year    = {2025},
+  doi     = {10.21105/joss.09128}
+}
+```
+
+---
+
+## ChickenSense
+
+URL: https://amirivojdan.io/projects/chickensense/
+Type: Research · Audio & sensing · 2022 – 2024
+Links: [Read paper](https://www.mdpi.com/2624-7402/6/3/124) · [GitHub](https://github.com/amirivojdan/ChickenSense)
+
+A low-cost deep learning system that estimates broiler feed intake by listening to pecks with piezoelectric sensors.
+
+Key numbers:
+- 92% pecking-event accuracy
+- 91% F1 score
+- 8 ± 7% error on daily feed intake
+- 19 days of 24/7 recordings
+
+- Role: First author
+- Published: *AgriEngineering* 6(3), 2024
+- Where: UT Smart Agriculture Lab
+- Built with: Python, TensorFlow / Keras, VGG-16, Librosa, Piezoelectric sensors
+
+Knowing how much each flock eats is one of the most useful signals on a broiler farm, but feeder scales are expensive and hard to deploy at scale. **ChickenSense** estimates feed intake from sound instead: piezoelectric sensors attached to the feeder pick up the vibration of every peck.
+
+### Method
+
+Signals were recorded around the clock for 19 consecutive days. A labeled subset split events into two classes: feed-pecking and non-pecking (vocalizations, anomalies and silence).
+
+- Each signal is cleaned with a noise-removal algorithm and a band-pass filter.
+- Two views are extracted: a spectrogram and the signal envelope.
+- A dual-branch, VGG-16-based CNN learns 2-D features from the spectrogram and 1-D features from the envelope, followed by a binary classification head.
+- The trained model is run over the full recording, and detected pecks are converted into estimated feed consumption.
+
+### Results
+
+The classifier separated pecking from non-pecking events with 92% accuracy and a 91% F1 score. Compared with scale measurements, daily feed intake estimates had an 8 ± 7% mean percent error. Hourly estimates reached an R² of 0.71 and a Pearson correlation of 0.85.
+
+![Time series of feed consumption over about 20 days, comparing scale weight with the piezo-based estimate, with camera snapshots at several peaks.](https://amirivojdan.io/assets/img/projects/chickensense-results.webp)
+
+Because the hardware is inexpensive and works per feeder, the approach has the potential to be implemented in commercial farms.
+
+### Citation
+
+```
+@article{amirivojdan2024chickensense,
+  title     = {ChickenSense: A Low-Cost Deep Learning-Based Solution for Poultry Feed Consumption Monitoring Using Sound Technology},
+  author    = {Amirivojdan, Ahmad and Nasiri, Amin and Zhou, Shengyu and Zhao, Yang and Gan, Hao},
+  journal   = {AgriEngineering},
+  volume    = {6},
+  number    = {3},
+  pages     = {2115--2129},
+  year      = {2024},
+  publisher = {MDPI}
+}
+```
+
+---
+
+## Humanoid Soccer Robot
+
+URL: https://amirivojdan.io/projects/humanoid-soccer-robot/
+Type: Robotics · Software framework · 2012 – 2016
+Links: [GitHub](https://github.com/amirivojdan/HumanoidSoccerRobot)
+
+A modular software framework for autonomous humanoid soccer robots, and the code base behind Team Parand's RoboCup wins.
+
+Key numbers:
+- 1st RoboCup 2015, China (Teen-Size)
+- 3rd RoboCup 2014, Brazil (Teen-Size)
+- ~30% faster walking
+- ~50% fewer falls
+
+- Role: Software team lead
+- Team: Parand Robotics Research Center
+- With: [Farzad Nadiri](https://github.com/farzadnadiri)
+- License: MIT
+- Built with: C#, .NET, EmguCV / OpenCV, Dynamixel, IMU, UDP
+
+From 2012 to 2016, Team Parand developed this framework as the base code for its humanoid robots in RoboCup competitions. I led the software team, coordinating planning, implementation, testing and integration for international events. The team placed **first in the Teen-Size league at RoboCup 2015 in China** and **third at RoboCup 2014 in Brazil**.
+
+The framework is organized as independent modules connected by a low-level communication layer, so sensors, actuators and control logic can interact in real time.
+
+### Vision and head control
+
+The vision module tells the robot where it is on the field and where the ball and goals are. Field objects are sampled into a color table in HSV space, which holds up better than RGB under changing light, and then Hough line and circle detection find the goal and ball. Built on EmguCV, it processes about 29 frames per second, and PID controllers steer the head to search for and track the ball.
+
+![Vision tool showing a camera frame of the field with the detected ball and goal highlighted.](https://amirivojdan.io/assets/img/projects/humanoid-vision.webp)
+
+### Locomotion and balance
+
+#### Motion editor
+
+Static motions such as standing, kicking, getting up and blocking are designed as keyframes. The team's motion editor, modeled on Robotis RoboPlus, manages pages and steps, torque on/off and mirroring, and uses Bézier curves to make motions smoother and more human-like.
+
+![Motion editor window listing keyframe pages and per-joint servo values.](https://amirivojdan.io/assets/img/projects/humanoid-motion-editor.webp)
+
+#### Walk engine and stabilization
+
+Omnidirectional walking comes from a four-phase center-of-mass shifting gait generator, alongside a port of the Darwin-OP walk engine to C#. A trajectory-based gait engine raised walking speed by about 30%. IMU feedback with PID control, plus arm, hip and ankle strategies, stabilizes the center of mass and cut falls by about half.
+
+![Walk engine tuning window with gait parameters and live charts.](https://amirivojdan.io/assets/img/projects/humanoid-walk-engine.webp)
+
+### Configuration and monitoring
+
+All robot settings live in XML files. This module lets operators view and edit them safely, reducing configuration mistakes, and charts the robot's balance and movement to help with debugging.
+
+![Configuration and monitoring screens with editable settings and sensor charts.](https://amirivojdan.io/assets/img/projects/humanoid-monitoring.webp)
+
+### Networking and behavior
+
+Teammates share their distance to the ball over Wi-Fi, so only the closer robot goes for it while the other holds back and covers, taking over if the first robot falls or loses the ball. Referee commands arrive over UDP from the referee console.
+
+A finite-state machine drives autonomous play, choosing the right behavior for the current game situation, with a match-settings interface on top for quick adjustments during a game.
+
+![Behavior module interface showing the game state and match settings.](https://amirivojdan.io/assets/img/projects/humanoid-behavior.webp)

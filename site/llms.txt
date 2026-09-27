@@ -1,0 +1,25 @@
+# Ahmad Amirivojdan
+
+> Ph.D. candidate in Biosystems Engineering at the University of Tennessee, Knoxville, working in the UT Smart Agriculture Lab. Applied ML researcher with 5+ years of experience building large-scale datasets, benchmarks and end-to-end ML systems across computer vision, audio and NLP, with a focus on poultry welfare monitoring and open Persian language technology. Previously led the software team of Team Parand, winners of the RoboCup Humanoid Teen-Size League in 2015.
+
+This is the personal website of Ahmad Amirivojdan. It has a short bio, a résumé and one page per project. Every page is static HTML with schema.org JSON-LD.
+
+## Projects
+
+- [ChickenVerse](https://amirivojdan.io/projects/chickenverse/): ChickenVerse is an open dataset for broiler welfare monitoring: 6,539 images with 153,764 annotated chickens and 15,250 behavior clips in 15 classes from five farms.
+- [Neyshekar](https://amirivojdan.io/projects/neyshekar/): Neyshekar is an open CC0 Persian speech dataset for ASR and TTS: 62,279 recordings, 99 hours and 190 native speakers, with versioned, speaker-disjoint splits.
+- [Shekar](https://amirivojdan.io/projects/shekar/): Shekar is an open-source Python library for Persian NLP: normalization, tokenization, POS tagging, NER, parsing, embeddings and more. Published in JOSS.
+- [ChickenSense](https://amirivojdan.io/projects/chickensense/): ChickenSense estimates broiler feed intake from piezoelectric sensor signals with a dual-branch CNN: 92% pecking-detection accuracy and 8 ± 7% daily intake error.
+- [Humanoid Soccer Robot](https://amirivojdan.io/projects/humanoid-soccer-robot/): A modular C# framework for autonomous humanoid soccer robots: vision, omnidirectional walking, balance control and behavior. 1st place, RoboCup 2015 Teen-Size.
+
+## Profile
+
+- [Home page](https://amirivojdan.io/): short bio
+- [Résumé (PDF)](https://amirivojdan.io/assets/files/amirivojdan_resume.pdf): experience, skills, education and awards
+- [GitHub](https://github.com/amirivojdan)
+- [Google Scholar](https://scholar.google.com/citations?user=TkTprOsAAAAJ&hl=en)
+- [LinkedIn](https://www.linkedin.com/in/amirivojdan/)
+
+## Optional
+
+- [Full site content](https://amirivojdan.io/llms-full.txt): every project page as Markdown in one file

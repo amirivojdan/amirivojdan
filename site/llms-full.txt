@@ -3,7 +3,7 @@
 > Ph.D. candidate in Biosystems Engineering at the University of Tennessee, Knoxville, working in the UT Smart Agriculture Lab. Applied ML researcher with 5+ years of experience building large-scale datasets, benchmarks and end-to-end ML systems across computer vision, audio and NLP, with a focus on poultry welfare monitoring and open Persian language technology. Previously led the software team of Team Parand, winners of the RoboCup Humanoid Teen-Size League in 2015.
 
 Website: https://amirivojdan.io/
-Updated: 2026-09-26
+Updated: 2026-12-29
 
 - [Home page](https://amirivojdan.io/): short bio
 - [Résumé (PDF)](https://amirivojdan.io/assets/files/amirivojdan_resume.pdf): experience, skills, education and awards
@@ -12,6 +12,22 @@ Updated: 2026-09-26
 - [LinkedIn](https://www.linkedin.com/in/amirivojdan/)
 
 # Projects
+
+## Khoroos
+
+URL: https://amirivojdan.io/projects/khoroos/
+Type: Python toolkit · Computer vision · 2026
+Links: [GitHub](https://github.com/amirivojdan/khoroos) · [PyPI](https://pypi.org/project/khoroos/) · [Teaser video](https://amirivojdan.io/assets/files/khoroos_teaser.mp4)
+
+Khoroos is a Python toolkit that turns poultry videos into bird tracks, behavior timelines, time budgets and bout statistics, with interactive browser review.
+
+Developed at the UT Smart Agriculture Lab. Supports detection and tracking, recognition of 15 behaviors, interactive review of tracks and heat maps, and JSON, CSV, and annotated-video exports. Detectors, classifiers, trackers, and statistics functions can be replaced for different workflows. Available as a Python package with command-line, browser, and Docker workflows.
+
+- Role: Creator and maintainer
+- License: PolyForm Noncommercial 1.0.0
+- Built with: Python, Docker, computer vision
+
+---
 
 ## ChickenVerse
 

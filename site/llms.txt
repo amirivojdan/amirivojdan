@@ -8,7 +8,7 @@ This is the personal website of Ahmad Amirivojdan. It has a short bio, a résum�
 
 - [Khoroos](https://amirivojdan.io/projects/khoroos/): Khoroos is a Python toolkit that turns poultry videos into bird tracks, behavior timelines, time budgets and bout statistics, with interactive browser review.
 
-- [ChickenVerse](https://amirivojdan.io/projects/chickenverse/): ChickenVerse is an open dataset for broiler welfare monitoring: 6,539 images with 153,764 annotated chickens and 15,250 behavior clips in 15 classes from five farms.
+- [ChickenVerse](https://amirivojdan.io/projects/chickenverse/): ChickenVerse is an open dataset for broiler welfare monitoring: 6,539 images with 153,764 annotated chickens and 15,250 behavior clips in 15 classes from five farms. Published in Computers and Electronics in Agriculture, 259, 112771 (2027): https://doi.org/10.1016/j.compag.2026.112771.
 - [Neyshekar](https://amirivojdan.io/projects/neyshekar/): Neyshekar is an open CC0 Persian speech dataset for ASR and TTS: 62,279 recordings, 99 hours and 190 native speakers, with versioned, speaker-disjoint splits.
 - [Shekar](https://amirivojdan.io/projects/shekar/): Shekar is an open-source Python library for Persian NLP: normalization, tokenization, POS tagging, NER, parsing, embeddings and more. Published in JOSS.
 - [ChickenSense](https://amirivojdan.io/projects/chickensense/): ChickenSense estimates broiler feed intake from piezoelectric sensor signals with a dual-branch CNN: 92% pecking-detection accuracy and 8 ± 7% daily intake error.

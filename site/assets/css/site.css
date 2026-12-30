@@ -1,5 +1,35 @@
 /* Site-wide additions on top of the theme. */
 
+/* Fill short home pages while allowing longer content to scroll naturally. */
+.home > .wp-site-blocks {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.home > .wp-site-blocks > main {
+  flex: 1 0 auto;
+}
+
+.home > .wp-site-blocks > .site-header,
+.home > .wp-site-blocks > .site-footer {
+  flex-shrink: 0;
+}
+
+.home-bio {
+  text-align: center;
+  line-height: 1.65;
+}
+
+.home-bio p {
+  margin: 0 0 1.25em;
+}
+
+.home-bio p:last-child {
+  margin-bottom: 0;
+}
+
 /* Header path: "/home/amirivojdan/projects/shekar", each parent segment is a link (like cd ..). */
 .pt-path {
   min-width: 0;

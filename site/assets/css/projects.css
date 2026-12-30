@@ -320,6 +320,17 @@
   margin-bottom: 0.35em;
 }
 
+.pj-citation {
+  max-width: none;
+  margin-top: var(--wp--preset--spacing--60, 56px);
+  padding-top: var(--wp--preset--spacing--40, 40px);
+  border-top: 1px solid var(--pj-line);
+}
+
+.pj-citation a {
+  overflow-wrap: anywhere;
+}
+
 .pj-prose code {
   padding: 1px 6px;
   border-radius: 6px;

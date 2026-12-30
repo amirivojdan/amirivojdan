@@ -3,7 +3,7 @@
 > Ph.D. candidate in Biosystems Engineering at the University of Tennessee, Knoxville, working in the UT Smart Agriculture Lab. Applied ML researcher with 5+ years of experience building large-scale datasets, benchmarks and end-to-end ML systems across computer vision, audio and NLP, with a focus on poultry welfare monitoring and open Persian language technology. Previously led the software team of Team Parand, winners of the RoboCup Humanoid Teen-Size League in 2015.
 
 Website: https://amirivojdan.io/
-Updated: 2026-12-29
+Updated: 2026-12-30
 
 - [Home page](https://amirivojdan.io/): short bio
 - [Résumé (PDF)](https://amirivojdan.io/assets/files/amirivojdan_resume.pdf): experience, skills, education and awards
@@ -33,7 +33,7 @@ Developed at the UT Smart Agriculture Lab. Supports detection and tracking, reco
 
 URL: https://amirivojdan.io/projects/chickenverse/
 Type: Dataset · Computer vision · 2026
-Links: [Download dataset](https://zenodo.org/records/20672799) · [Read preprint](https://doi.org/10.2139/ssrn.7232911) · [GitHub](https://github.com/amirivojdan/ChickenVerse)
+Links: [Download dataset](https://zenodo.org/records/20672799) · [Read paper](https://doi.org/10.1016/j.compag.2026.112771) · [GitHub](https://github.com/amirivojdan/ChickenVerse)
 
 An open, large-scale multi-task dataset for chicken detection, instance segmentation, and behavior recognition.
 
@@ -92,6 +92,23 @@ Both sub-datasets come with baselines. For behavior recognition, nine video mode
 
 The dataset is released under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). You can share and adapt it for non-commercial purposes with credit, as long as derivatives use the same license.
 
+### How to cite
+
+Amirivojdan, A., Nasiri, A., Badgujar, C. M., Zhao, Y., Hawkins, S., & Gan, H. (2027). ChickenVerse: An open large-scale dataset for Chicken detection, segmentation, and behavior recognition. Computers and Electronics in Agriculture, 259, 112771. https://doi.org/10.1016/j.compag.2026.112771
+
+```bibtex
+@article{amirivojdan2027chickenverse,
+  title = {{ChickenVerse}: An open large-scale dataset for {Chicken} detection, segmentation, and behavior recognition},
+  author = {Amirivojdan, Ahmad and Nasiri, Amin and Badgujar, Chetan M. and Zhao, Yang and Hawkins, Shawn and Gan, Hao},
+  journal = {Computers and Electronics in Agriculture},
+  volume = {259},
+  pages = {112771},
+  year = {2027},
+  doi = {10.1016/j.compag.2026.112771},
+  url = {https://doi.org/10.1016/j.compag.2026.112771}
+}
+```
+
 ---
 
 ## Neyshekar
@@ -148,7 +165,7 @@ Average clip length is about 5.7 seconds. The v4 snapshot from May 2026 had misa
 
 Neyshekar is released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) and can be used for any purpose. Any attempt to identify the speakers is strictly prohibited.
 
-### Citation
+### How to cite
 
 ```
 @article{amirivojdan2026neyshekar,
@@ -166,7 +183,7 @@ Neyshekar is released under [CC0 1.0](https://creativecommons.org/publicdomain/z
 
 URL: https://amirivojdan.io/projects/shekar/
 Type: Open-source library · NLP · 2024 – present
-Links: [Documentation](https://lib.shekar.ai) · [PyPI](https://pypi.org/project/shekar/) · [JOSS paper](https://doi.org/10.21105/joss.09128) · [GitHub](https://github.com/amirivojdan/shekar)
+Links: [Documentation](https://lib.shekar.ai) · [PyPI](https://pypi.org/project/shekar/) · [Read paper](https://doi.org/10.21105/joss.09128) · [GitHub](https://github.com/amirivojdan/shekar)
 
 A fast, modular Python toolkit for Persian natural language processing, from normalization to embeddings and NER.
 
@@ -223,7 +240,7 @@ entities = list(pipeline(["علی در تهران زندگی می‌کند."]))
 - Batch-capable models (NER, POS tagging, embeddings, classifiers, parsing and transliteration) accept a list of texts and keep the single-text API unchanged.
 - Hundreds of test cases with more than 95% code coverage, run in CI on every change.
 
-### Citation
+### How to cite
 
 ```
 @article{Amirivojdan_Shekar,
@@ -278,7 +295,7 @@ The classifier separated pecking from non-pecking events with 92% accuracy and a
 
 Because the hardware is inexpensive and works per feeder, the approach has the potential to be implemented in commercial farms.
 
-### Citation
+### How to cite
 
 ```
 @article{amirivojdan2024chickensense,
@@ -289,7 +306,9 @@ Because the hardware is inexpensive and works per feeder, the approach has the p
   number    = {3},
   pages     = {2115--2129},
   year      = {2024},
-  publisher = {MDPI}
+  publisher = {MDPI},
+  doi       = {10.3390/agriengineering6030124},
+  url       = {https://doi.org/10.3390/agriengineering6030124}
 }
 ```
 
